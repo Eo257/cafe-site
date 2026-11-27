@@ -100,26 +100,48 @@
 
     #about { text-align: center; }
 
-    /* 메뉴판 */
-    #menu ul { padding: 4px 16px; border-radius: 14px; background: var(--cream); }
+    /* 대표 메뉴: 가로 카드 3개 */
+    #menu { padding-inline: 12px; }
+    #menu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     #menu li {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: center;
       gap: 12px;
-      padding: 16px 0;
-      border-bottom: 2px dotted var(--grain);
+      min-height: 140px;
+      padding: 16px 6px 14px;
+      border: 1px solid var(--wood);
+      border-top-width: 8px;
+      border-radius: 14px;
+      background: var(--cream);
+      text-align: center;
     }
-    #menu li:last-child { border-bottom: 0; }
-    #menu li span:first-child { font-family: var(--serif); font-size: 18px; font-weight: 700; }
-    #menu li span:last-child { white-space: nowrap; font-weight: 700; }
+    #menu li span:first-child {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    #menu li span:last-child { white-space: nowrap; font-size: 16px; font-weight: 700; }
 
     /* 공간 */
     #space ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     #space li { padding: 8px 16px; border: 1px solid var(--wood); border-radius: 999px; background: var(--cream); }
 
-    /* 영업시간 */
-    #hours dl { display: grid; gap: 8px; }
+    /* 영업시간: 요일별 표 */
+    #hours table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; background: var(--cream); }
+    #hours th, #hours td { padding: 10px 16px; border-bottom: 1px solid var(--grain); text-align: left; }
+    #hours th:last-child, #hours td { text-align: right; }
+    #hours thead th { font-size: 16px; }
+    #hours tbody th { font-weight: 700; }
+    #hours tbody tr:last-child > * { border-bottom: 0; }
+    #hours tr.closed { background: var(--ink); color: var(--cream); }
+
+    /* 연락처 줄 */
     .row {
       display: flex;
       flex-wrap: wrap;
@@ -130,7 +152,6 @@
       background: var(--cream);
     }
     .row dt { font-weight: 700; }
-    .row.closed { background: var(--ink); color: var(--cream); }
 
     /* 위치 */
     #location { text-align: center; }
@@ -142,6 +163,7 @@
     #contact dl { display: grid; gap: 8px; }
     #contact dd a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 4px; }
     #contact .row { padding-block: 4px; }
+    #contact .button { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -175,7 +197,7 @@
 
     <!-- 3. 메뉴 -->
     <section id="menu" aria-labelledby="menu-title">
-      <h2 id="menu-title">메뉴</h2>
+      <h2 id="menu-title">대표 메뉴</h2>
       <ul>
         <li><span>핸드드립</span> <span>6,000원</span></li>
         <li><span>플랫화이트</span> <span>5,000원</span></li>
@@ -196,20 +218,20 @@
     <!-- 5. 영업시간 -->
     <section id="hours" aria-labelledby="hours-title">
       <h2 id="hours-title">영업시간</h2>
-      <dl>
-        <div class="row">
-          <dt>평일 (화~금)</dt>
-          <dd>08:00 ~ 20:00</dd>
-        </div>
-        <div class="row">
-          <dt>주말 (토·일)</dt>
-          <dd>10:00 ~ 18:00</dd>
-        </div>
-        <div class="row closed">
-          <dt>월요일</dt>
-          <dd><strong>휴무</strong></dd>
-        </div>
-      </dl>
+      <table aria-labelledby="hours-title">
+        <thead>
+          <tr><th scope="col">요일</th><th scope="col">영업시간</th></tr>
+        </thead>
+        <tbody>
+          <tr class="closed"><th scope="row">월요일</th><td><strong>휴무</strong></td></tr>
+          <tr><th scope="row">화요일</th><td>08:00 ~ 20:00</td></tr>
+          <tr><th scope="row">수요일</th><td>08:00 ~ 20:00</td></tr>
+          <tr><th scope="row">목요일</th><td>08:00 ~ 20:00</td></tr>
+          <tr><th scope="row">금요일</th><td>08:00 ~ 20:00</td></tr>
+          <tr><th scope="row">토요일</th><td>10:00 ~ 18:00</td></tr>
+          <tr><th scope="row">일요일</th><td>10:00 ~ 18:00</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <!-- 6. 위치 -->
@@ -228,11 +250,8 @@
           <dt>전화</dt>
           <dd><a href="tel:031-000-0000">031-000-0000</a></dd>
         </div>
-        <div class="row">
-          <dt>인스타그램</dt>
-          <dd><a href="https://www.instagram.com/brewingroad">@brewingroad</a></dd>
-        </div>
       </dl>
+      <a class="button primary" href="https://www.instagram.com/brewingroad">인스타그램 @brewingroad</a>
     </section>
 
   </main>
