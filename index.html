@@ -3,24 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EADBC8">
   <title>브루잉로드 | 김포 걸포동 로스터리 카페</title>
   <meta name="description" content="매일 아침 볶는 싱글 오리진. 걸포북변역에서 도보 5분, 브루잉로드의 메뉴·영업시간·위치 안내.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="브루잉로드 | 김포 걸포동 로스터리 카페">
   <meta property="og:description" content="매일 아침 볶는 싱글 오리진. 걸포북변역에서 도보 5분, 브루잉로드의 메뉴·영업시간·위치 안내.">
+  <style>
+    /* 우드 톤: 크림, 연한 나무, 원목, 짙은 갈색 */
+    :root {
+      --cream: #F7F1E8;
+      --light-wood: #EADBC8;
+      --wood: #8B5E3C;
+      --ink: #3B2A1E;
+      --grain: rgba(139, 94, 60, 0.28);
+      --grain-soft: rgba(139, 94, 60, 0.08);
+      --serif: "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "맑은 고딕", "malgun gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    h1, h2 { font-family: var(--serif); font-weight: 800; line-height: 1.3; }
+    p { margin: 0; }
+    a { color: var(--ink); }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    /* 첫 화면: 나무 판자 위에 걸린 가게 간판 */
+    #hero {
+      padding: 40px 20px;
+      border-bottom: 8px solid var(--wood);
+      background-color: var(--light-wood);
+      background-image:
+        repeating-linear-gradient(90deg, var(--grain) 0 2px, transparent 2px 76px),
+        repeating-linear-gradient(90deg, transparent 0 21px, var(--grain-soft) 21px 26px, transparent 26px 47px),
+        repeating-linear-gradient(90deg, transparent 0 53px, var(--grain-soft) 53px 55px, transparent 55px 101px);
+      text-align: center;
+    }
+    .sign {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 32px 20px 24px;
+      border: 2px solid var(--wood);
+      border-radius: 160px 160px 24px 24px;
+      background: var(--cream);
+      box-shadow: 0 10px 24px rgba(59, 42, 30, 0.22);
+    }
+    .cup { display: block; width: 76px; height: 76px; margin: 0 auto 8px; color: var(--wood); }
+    h1 { margin: 0 0 4px; font-size: 40px; }
+    .slogan { margin-bottom: 24px; font-family: var(--serif); font-size: 18px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 8px 12px;
+      border: 2px solid var(--wood);
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button.primary { background: var(--wood); color: var(--cream); }
+
+    /* 본문 카드 */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    section {
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: var(--light-wood);
+      box-shadow: 0 2px 8px rgba(59, 42, 30, 0.10);
+    }
+    h2 { margin: 0 0 16px; font-size: 23px; text-align: center; }
+    h2::after { content: ""; display: block; width: 36px; height: 3px; margin: 8px auto 0; border-radius: 3px; background: var(--wood); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    dl, dd { margin: 0; }
+
+    #about { text-align: center; }
+
+    /* 메뉴판 */
+    #menu ul { padding: 4px 16px; border-radius: 14px; background: var(--cream); }
+    #menu li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 2px dotted var(--grain);
+    }
+    #menu li:last-child { border-bottom: 0; }
+    #menu li span:first-child { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+    #menu li span:last-child { white-space: nowrap; font-weight: 700; }
+
+    /* 공간 */
+    #space ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    #space li { padding: 8px 16px; border: 1px solid var(--wood); border-radius: 999px; background: var(--cream); }
+
+    /* 영업시간 */
+    #hours dl { display: grid; gap: 8px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--cream);
+    }
+    .row dt { font-weight: 700; }
+    .row.closed { background: var(--ink); color: var(--cream); }
+
+    /* 위치 */
+    #location { text-align: center; }
+    address { font-style: normal; font-weight: 700; }
+    #location .button { margin-top: 16px; }
+
+    /* 연락처 */
+    #contact .row { align-items: center; }
+    #contact dl { display: grid; gap: 8px; }
+    #contact dd a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 4px; }
+    #contact .row { padding-block: 4px; }
+  </style>
 </head>
 <body>
 
   <!-- 1. 첫 화면 -->
   <header id="hero">
-    <h1>브루잉로드</h1>
-    <p>매일 아침 볶는 싱글 오리진</p>
-    <p>
-      <a href="tel:031-000-0000">전화 걸기</a>
-      <!-- 임시 지도 링크: 가게의 정확한 지도 주소를 받으면 교체 (위치 영역도 함께) -->
-      <a href="https://map.naver.com/p/search/%EA%B1%B8%ED%8F%AC%EB%B6%81%EB%B3%80%EC%97%AD">지도 보기</a>
-    </p>
+    <div class="sign">
+      <svg class="cup" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M24 6c-5 5 4 8-1 14M34 6c-5 5 4 8-1 14"/>
+        <path d="M12 26h36v12a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z"/>
+        <path d="M48 30h3a7 7 0 0 1 0 14h-5"/>
+        <path d="M8 60h44"/>
+      </svg>
+      <h1>브루잉로드</h1>
+      <p class="slogan">매일 아침 볶는 싱글 오리진</p>
+      <p class="actions">
+        <a class="button primary" href="tel:031-000-0000">전화 걸기</a>
+        <!-- 임시 지도 링크: 가게의 정확한 지도 주소를 받으면 교체 (위치 영역도 함께) -->
+        <a class="button" href="https://map.naver.com/p/search/%EA%B1%B8%ED%8F%AC%EB%B6%81%EB%B3%80%EC%97%AD">지도 보기</a>
+      </p>
+    </div>
   </header>
 
   <main>
@@ -55,12 +197,18 @@
     <section id="hours" aria-labelledby="hours-title">
       <h2 id="hours-title">영업시간</h2>
       <dl>
-        <dt>평일 (화~금)</dt>
-        <dd>08:00 ~ 20:00</dd>
-        <dt>주말 (토·일)</dt>
-        <dd>10:00 ~ 18:00</dd>
-        <dt>월요일</dt>
-        <dd><strong>휴무</strong></dd>
+        <div class="row">
+          <dt>평일 (화~금)</dt>
+          <dd>08:00 ~ 20:00</dd>
+        </div>
+        <div class="row">
+          <dt>주말 (토·일)</dt>
+          <dd>10:00 ~ 18:00</dd>
+        </div>
+        <div class="row closed">
+          <dt>월요일</dt>
+          <dd><strong>휴무</strong></dd>
+        </div>
       </dl>
     </section>
 
@@ -69,17 +217,21 @@
       <h2 id="location-title">위치</h2>
       <address>경기도 김포시 걸포동</address>
       <p>걸포북변역에서 도보 5분</p>
-      <p><a href="https://map.naver.com/p/search/%EA%B1%B8%ED%8F%AC%EB%B6%81%EB%B3%80%EC%97%AD">지도 보기</a></p>
+      <a class="button primary" href="https://map.naver.com/p/search/%EA%B1%B8%ED%8F%AC%EB%B6%81%EB%B3%80%EC%97%AD">지도 보기</a>
     </section>
 
     <!-- 7. 연락처 -->
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">연락처</h2>
       <dl>
-        <dt>전화</dt>
-        <dd><a href="tel:031-000-0000">031-000-0000</a></dd>
-        <dt>인스타그램</dt>
-        <dd><a href="https://www.instagram.com/brewingroad">@brewingroad</a></dd>
+        <div class="row">
+          <dt>전화</dt>
+          <dd><a href="tel:031-000-0000">031-000-0000</a></dd>
+        </div>
+        <div class="row">
+          <dt>인스타그램</dt>
+          <dd><a href="https://www.instagram.com/brewingroad">@brewingroad</a></dd>
+        </div>
       </dl>
     </section>
 
